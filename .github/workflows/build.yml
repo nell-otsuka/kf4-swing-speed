@@ -1,0 +1,48 @@
+# Builds and tests the mod with the official Holyland release's own compiler and headers. A tag (v1.0.0) also makes
+# the GitHub release with the mod's zip.
+name: build
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+permissions:
+  contents: write
+env:
+  MOD: kf4-swing-speed
+  HOLYLAND: v0.4.3
+  HOLYLAND_ZIP: Holyland-0.4.3-win-x64.zip
+  HOLYLAND_SHA256: c64be98f4317badadecfce76bfe00e7cf0599632e2f257d730b17feeb3b24aa6
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get Holyland
+        run: |
+          gh release download "$HOLYLAND" -R Voicedrew11/holyland -p "$HOLYLAND_ZIP" -D ../hl
+          echo "$HOLYLAND_SHA256 *../hl/$HOLYLAND_ZIP" | sha256sum -c -
+          7z x -y -o../hl/out "../hl/$HOLYLAND_ZIP" > /dev/null
+          exe=$(find ../hl/out -maxdepth 3 -name holyland.exe | head -1)
+          echo "HOLYLAND_DIR=$(cd "$(dirname "$exe")" && pwd)" >> "$GITHUB_ENV"
+      - name: Build and test
+        run: ./build.sh "$HOLYLAND_DIR"
+      - name: Pack
+        run: |
+          version=$(python -c "import json; print(json.load(open('$MOD/mod.json'))['version'])")
+          if [[ "$GITHUB_REF" == refs/tags/* && "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "the tag is $GITHUB_REF_NAME but mod.json says $version"; exit 1
+          fi
+          7z a "$MOD-$version.zip" "$MOD"
+          7z l "$MOD-$version.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.MOD }}
+          path: "*.zip"
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/')
+        run: gh release create "$GITHUB_REF_NAME" "$MOD"-*.zip --title "$GITHUB_REF_NAME" --notes "Built for Holyland 0.4.0 or newer (Windows). Unzip into Holyland's mods folder, or see the README."

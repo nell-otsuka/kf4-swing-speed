@@ -1,0 +1,13 @@
+{
+  "$schema": "https://verdite.org/schema/verdite-mods-1.json",
+  "mods": [
+    {
+      "id": "kf4-swing-speed",
+      "game": "holyland",
+      "summary": "Faster melee swings and a faster refilling attack gauge, from 1x up to 3x and 4x.",
+      "about": "Melee swings play faster, and the attack gauge refills sooner after each one. Both have their own setting, and an on/off switch takes effect at once, without a restart.\n\nSwing Speed: 1x (original) to 3x. Gauge Recovery: 1x (original) to 4x, including the wait before the gauge starts to fill. Both start at 1.5x.\n\nEvery frame of a swing still does its own hit, sound and weapon magic checks, only sooner. Bows are unchanged.\n\nWindows only for now.",
+      "categories": ["gameplay"],
+      "download": "kf4-swing-speed-*.zip"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Swing Speed",
+  "version": "1.0.0",
+  "author": "nell-otsuka",
+  "description": "Faster melee swings and a faster refilling attack gauge, each with its own setting. A swing plays all of its own hit checks, only sooner. Bows are unchanged.",
+  "holyland": "0.4.0",
+  "api": 1,
+  "plugin": { "windows-x64": "bin/windows-x64/swing_speed.dll" },
+  "settings": [
+    { "key": "enabled", "label": "Enabled", "type": "toggle", "default": 1,
+      "help": "Off: swings and the gauge as in the original game. Takes effect at once." },
+    { "key": "swing_speed", "label": "Swing Speed", "type": "choice",
+      "choices": ["1x (original)", "1.25x", "1.5x", "1.75x", "2x", "2.5x", "3x"], "default": 2,
+      "help": "How fast the swing animation plays." },
+    { "key": "recovery_speed", "label": "Gauge Recovery", "type": "choice",
+      "choices": ["1x (original)", "1.25x", "1.5x", "1.75x", "2x", "2.5x", "3x", "4x"], "default": 2,
+      "help": "How fast the attack gauge refills after a swing, including the wait before it starts." }
+  ]
+}
